@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Jam for SoundCloud",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Broadcasts whatever you're playing on SoundCloud to your jam room so friends stay in sync.",
   "permissions": ["storage", "tabs"],
   "host_permissions": [
     "http://localhost:3000/*",
     "https://*.trycloudflare.com/*",
-    "https://*.fly.dev/*"
+    "https://*.fly.dev/*",
+    "https://*.onrender.com/*"
   ],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
