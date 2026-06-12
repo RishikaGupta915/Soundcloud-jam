@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jam room</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Join overlay (also provides the browser audio gesture) -->
+  <div id="joinOverlay" class="overlay">
+    <div class="card overlay-card">
+      <h2>Join this jam</h2>
+      <label for="joinName">Your name</label>
+      <input id="joinName" type="text" placeholder="Your name" maxlength="24" />
+      <button id="joinGo" class="btn btn-primary">Join</button>
+      <p id="joinError" class="error" hidden></p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand small">
+      <span class="brand-dot"></span>
+      <span>Jam</span>
+    </div>
+    <div class="room-meta">
+      <span class="room-code" id="roomCode"></span>
+      <button id="copyBtn" class="btn btn-small btn-outline">Copy invite link</button>
+    </div>
+  </header>
+
+  <main class="room">
+    <section class="card">
+      <div class="player-box" id="playerBox">
+        <p class="empty-note" id="playerEmpty">Add a SoundCloud track below to start the jam.</p>
+        <div id="shield" class="shield" hidden></div>
+      </div>
+      <div class="player-footer">
+        <span id="roleNote" class="muted"></span>
+        <button id="nextBtn" class="btn btn-small btn-outline" hidden>Next track</button>
+      </div>
+    </section>
+
+    <section class="card" id="hostKeyPanel" hidden>
+      <h2>Broadcast from SoundCloud</h2>
+      <p class="muted">
+        Use the Jam browser extension to auto-broadcast whatever you play on
+        soundcloud.com — no link pasting needed. Open the extension, enter this
+        room's code and your host key, and hit Start.
+      </p>
+      <button id="copyKeyBtn" class="btn btn-small btn-outline">Copy host key</button>
+    </section>
+
+    <section class="card">
+      <h2>Queue</h2>
+      <div class="add-row">
+        <input id="trackUrl" type="text" placeholder="Search songs, or paste a SoundCloud link..." autocomplete="off" />
+        <button id="addBtn" class="btn btn-primary btn-small">Add</button>
+      </div>
+      <ul id="searchResults" class="search-results" hidden></ul>
+      <p id="queueError" class="error" hidden></p>
+      <ul id="queueList" class="queue"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Listening now</h2>
+      <ul id="peopleList" class="people"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script src="/jam.js"></script>
+</body>
+</html>

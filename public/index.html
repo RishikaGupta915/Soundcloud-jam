@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jam — listen together</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="landing">
+    <div class="landing-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Jam</h1>
+      </div>
+      <p class="tagline">Listen to SoundCloud together, in sync, from anywhere.</p>
+
+      <div class="card">
+        <h2>Start a jam</h2>
+        <label for="createName">Your name</label>
+        <input id="createName" type="text" placeholder="e.g. Rishi" maxlength="24" />
+        <button id="createBtn" class="btn btn-primary">Create jam</button>
+        <button id="createLinkedBtn" class="btn btn-outline">Create linked jam (always-on)</button>
+      </div>
+
+      <div class="divider"><span>or</span></div>
+
+      <div class="card">
+        <h2>Join a jam</h2>
+        <label for="joinNameInput">Your name</label>
+        <input id="joinNameInput" type="text" placeholder="e.g. Aditi" maxlength="24" />
+        <label for="joinCode">Jam code</label>
+        <input id="joinCode" type="text" placeholder="e.g. 4F2K" maxlength="4" class="code-input" />
+        <button id="joinBtn" class="btn btn-outline">Join jam</button>
+      </div>
+
+      <p id="landingError" class="error" hidden></p>
+    </div>
+  </main>
+
+  <script>
+    const err = document.getElementById("landingError");
+    function showErr(msg) { err.textContent = msg; err.hidden = false; }
+
+    document.getElementById("createBtn").onclick = async () => {
+      const name = document.getElementById("createName").value.trim();
+      if (!name) return showErr("Enter your name first.");
+      try {
+        const res = await fetch("/api/sessions", { method: "POST" });
+        const { code, hostKey } = await res.json();
+        localStorage.setItem("jam:name", name);
+        sessionStorage.setItem("jam:hostKey:" + code, hostKey);
+        location.href = "/jam/" + code;
+      } catch {
+        showErr("Couldn't create a jam. Is the server running?");
+      }
+    };
+
+    document.getElementById("createLinkedBtn").onclick = async () => {
+      const name = document.getElementById("createName").value.trim();
+      if (!name) return showErr("Enter your name first.");
+      try {
+        const res = await fetch("/api/links", { method: "POST" });
+        const { code, hostKey } = await res.json();
+        localStorage.setItem("jam:name", name);
+        localStorage.setItem("jam:hostKey:" + code, hostKey);
+        location.href = "/jam/" + code;
+      } catch {
+        showErr("Couldn't create a linked jam. Is the server running?");
+      }
+    };
+
+    document.getElementById("joinBtn").onclick = () => {
+      const name = document.getElementById("joinNameInput").value.trim();
+      const code = document.getElementById("joinCode").value.trim().toUpperCase();
+      if (!name) return showErr("Enter your name first.");
+      if (code.length !== 4) return showErr("Jam codes are 4 characters.");
+      sessionStorage.setItem("jam:name", name);
+      location.href = "/jam/" + code;
+    };
+  </script>
+</body>
+</html>

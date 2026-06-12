@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets — links.json contains host keys for linked rooms.
+# Anyone with these keys can hijack your jams. NEVER commit.
+links.json
+
+# Logs & local junk
+tunnel.log
+*.log
+*.txt
+_trash/
+
+# Local helper scripts (not part of the app)
+geturl.ps1
+test-out*.json
+search-test.json
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Env files (if ever added)
+.env
+.env.*

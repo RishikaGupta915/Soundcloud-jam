@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 280px;
+      margin: 0;
+      padding: 16px;
+      background: #fafaf9;
+      color: #1c1917;
+    }
+    h1 { font-size: 1rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #f50; display: inline-block; }
+    label { display: block; font-size: 0.75rem; color: #78716c; margin: 10px 0 3px; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 8px 10px;
+      border: 1px solid #e7e5e4; border-radius: 6px; font-size: 0.85rem;
+      background: #fff;
+    }
+    button {
+      width: 100%; margin-top: 14px; padding: 9px;
+      border: none; border-radius: 6px; font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; background: #f50; color: #fff;
+    }
+    button.stop { background: #e7e5e4; color: #1c1917; }
+    .status { font-size: 0.78rem; margin-top: 10px; color: #78716c; }
+    .status.on { color: #15803d; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <h1><span class="dot"></span>Jam for SoundCloud</h1>
+
+  <label for="serverUrl">Server URL</label>
+  <input id="serverUrl" type="text" placeholder="http://localhost:3000" />
+
+  <label for="code">Jam code</label>
+  <input id="code" type="text" placeholder="e.g. 4F2K" maxlength="4" style="text-transform: uppercase;" />
+
+  <label for="hostKey">Host key</label>
+  <input id="hostKey" type="text" placeholder="from the jam room page" />
+
+  <button id="toggle">Start broadcasting</button>
+  <p id="status" class="status">Not broadcasting</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
